@@ -5,3 +5,11 @@ export interface BrailleChar {
 }
 
 export type LearnMode = 'charToBraille' | 'brailleToChar' | 'dictation'
+
+export interface QuizHistoryItem {
+  input: string
+  userDots: number[]
+  correctDots: number[]
+  correct: boolean
+  timestamp: number
+}

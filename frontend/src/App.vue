@@ -69,9 +69,15 @@
         </div>
         <div class="space-y-1 max-h-48 overflow-y-auto">
           <div v-for="(h, i) in store.history.slice(0, 20)" :key="i"
-            class="flex justify-between bg-gray-800 rounded p-2 text-sm"
+            class="bg-gray-800 rounded p-2 text-sm"
             :class="h.correct ? 'border-l-4 border-green-500' : 'border-l-4 border-red-500'">
-            <span>{{ h.input }}</span><span>{{ h.correct ? '✓' : '✗' }}</span>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-purple-300">{{ h.input }}</span>
+              <span>{{ h.correct ? '✓ 正确' : '✗ 错误' }}</span>
+            </div>
+            <div class="text-xs text-gray-400 mt-1">
+              你的点位: [{{ h.userDots.join(',') }}] | 正确点位: [{{ h.correctDots.join(',') }}]
+            </div>
           </div>
         </div>
       </div>
@@ -90,7 +96,7 @@
     </div>
 
     <button @click="doExport" class="bg-green-700 px-4 py-2 rounded self-start hover:bg-green-600 text-sm">
-      导出翻译文本
+      导出（翻译+练习记录）
     </button>
   </div>
 </template>
